@@ -4,17 +4,6 @@ metadata:
   name: inference
 ---
 apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: weights
-  namespace: inference
-spec:
-  accessModes: [ReadWriteOnce]
-  resources:
-    requests:
-      storage: 2Gi
----
-apiVersion: v1
 kind: Service
 metadata:
   name: llm
@@ -52,11 +41,12 @@ spec:
           type: RuntimeDefault
       volumes:
       - name: weights
-        persistentVolumeClaim:
-          claimName: weights
+        emptyDir:
+          sizeLimit: 1Gi
       initContainers:
-      - name: download
-        image: curlimages/curl:8.12.1
+      - name: install-approved
+        image: invalid.invalid/inference/weights:unreleased
+        imagePullPolicy: IfNotPresent
         securityContext: &restricted
           allowPrivilegeEscalation: false
           capabilities:
@@ -67,13 +57,8 @@ spec:
         command: [sh, -ec]
         args:
         - |
-          cd /models
-          hash=74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
-          verify() { echo "$hash  $1" | sha256sum -c -; }
-          if test -f model.gguf && verify model.gguf; then exit 0; fi
-          curl -fSL --retry 4 --connect-timeout 20 --max-time 600 -o model.part             https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
-          verify model.part
-          mv model.part model.gguf
+          echo "MODEL_SHA256  /tmp/model.gguf" | sha256sum -c -
+          cp /tmp/model.gguf /models/model.gguf
       containers:
       - name: server
         image: ghcr.io/ggml-org/llama.cpp:server@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
