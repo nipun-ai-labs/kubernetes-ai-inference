@@ -61,7 +61,7 @@ spec:
           cp /tmp/model.gguf /models/model.gguf
       containers:
       - name: server
-        image: ghcr.io/ggml-org/llama.cpp:server@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
+        image: invalid.invalid/inference/runtime:unreleased
         securityContext: *restricted
         env:
         - name: LLAMA_ARG_N_GPU_LAYERS
