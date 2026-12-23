@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm
+  namespace: inference
+spec:
+  template:
+    spec:
+      tolerations:
+      - key: sku
+        operator: Equal
+        value: gpu
+        effect: NoSchedule
+      containers:
+      - name: server
+        image: ghcr.io/ggml-org/llama.cpp:server-cuda
+        env:
+        - name: LLAMA_ARG_N_GPU_LAYERS
+          value: "99"
+        resources:
+          limits:
+            nvidia.com/gpu: "1"
+            memory: 4Gi
