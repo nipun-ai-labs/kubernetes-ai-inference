@@ -8,6 +8,15 @@ Run an open-weight language model on a Windows laptop and serve it through an Op
 
 ## Architecture and release workflow
 
+| Technology | What it is | Role in your project |
+|---|---|---|
+| Hugging Face | AI model hosting platform | Provides the open-weight model |
+| GGUF | Model file format | Stores the quantized model |
+| llama.cpp | LLM inference engine | Loads and runs the model |
+| Trivy | Vulnerability scanner | Scans container images and dependencies |
+| Cosign | Cryptographic signing tool | Signs and verifies approved model artifacts |
+| Qwen/Qwen2.5-0.5B-Instruct-GGUF | Hugging Face model | open-weight language model
+
 ```mermaid
 flowchart TD
     HF[Hugging Face GGUF] --> Build[Package weights and verify SHA-256]

@@ -1,3 +1,5 @@
+# This Dockerfile is used to build a container image that contains the pinned GGUF weights for Qwen2.5-0.5B-Instruct.
+
 FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS download
 RUN apk add --no-cache curl
 ARG SHA
