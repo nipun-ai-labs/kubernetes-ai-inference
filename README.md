@@ -8,7 +8,7 @@ Run an open-weight language model on a Windows laptop and serve it through an Op
 
 ## Architecture and release workflow
 
-| Technology | What it is | Role in your project |
+| Technology | What it is | Role in the project |
 |---|---|---|
 | Hugging Face | AI model hosting platform | Provides the open-weight model |
 | GGUF | Model file format | Stores the quantized model |
